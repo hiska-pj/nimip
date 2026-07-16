@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=720" />
+  <title>Nimiq Invoice Pay — Admin</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="admin-body">
+  <div class="admin-shell">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="admin-brand">
+        <div class="admin-brand-icon"><img src="assets/logo.svg" alt="Nimiq Invoice Pay" style="height:40px;width:40px;border-radius:10px" /></div>
+        <div>
+          <div class="admin-brand-title">Nimiq Invoice Pay</div>
+          <div class="admin-brand-subtitle">Admin Panel</div>
+        </div>
+      </div>
+
+      <div class="admin-user-box">
+        <div class="admin-user-label">Signed in as</div>
+        <div id="adminUserEmail" class="admin-user-email">admin@email.com</div>
+      </div>
+
+      <nav class="admin-nav">
+        <button class="admin-nav-btn active" data-tab="dashboardTab" onclick="showTab('dashboardTab', this)">
+          Dashboard
+        </button>
+        <button class="admin-nav-btn" data-tab="withdrawalsTab" onclick="showTab('withdrawalsTab', this)">
+          Withdrawals
+        </button>
+        <button class="admin-nav-btn" data-tab="paymentsTab" onclick="showTab('paymentsTab', this)">
+          Payments
+        </button>
+      </nav>
+
+      <div class="admin-sidebar-bottom">
+        <button class="admin-logout-btn" onclick="logout()">Logout</button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <div>
+          <h1 id="adminPageTitle">Dashboard</h1>
+          <p id="adminPageSubtitle">Overview of invoices, withdrawals and payment reviews</p>
+        </div>
+      </div>
+
+      <!-- DASHBOARD TAB -->
+      <section id="dashboardTab" class="admin-tab active">
+        <div class="admin-cards">
+          <div class="admin-stat-card">
+            <div class="admin-stat-label">Total Invoices</div>
+            <div id="statInvoices" class="admin-stat-value">0</div>
+          </div>
+
+          <div class="admin-stat-card">
+            <div class="admin-stat-label">Pending Payment Reviews</div>
+            <div id="statPendingPayments" class="admin-stat-value">0</div>
+          </div>
+
+          <div class="admin-stat-card">
+            <div class="admin-stat-label">Pending Withdrawals</div>
+            <div id="statPendingWithdrawals" class="admin-stat-value">0</div>
+          </div>
+
+          <div class="admin-stat-card">
+            <div class="admin-stat-label">Paid Invoices</div>
+            <div id="statPaidInvoices" class="admin-stat-value">0</div>
+          </div>
+        </div>
+
+        <div class="admin-grid-2">
+          <div class="admin-panel">
+            <div class="admin-panel-head">
+              <h3>Recent Payment Reviews</h3>
+            </div>
+            <div id="dashboardRecentPayments" class="admin-list">
+              Loading...
+            </div>
+          </div>
+
+          <div class="admin-panel">
+            <div class="admin-panel-head">
+              <h3>Recent Withdrawal Requests</h3>
+            </div>
+            <div id="dashboardRecentWithdrawals" class="admin-list">
+              Loading...
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WITHDRAWALS TAB -->
+      <section id="withdrawalsTab" class="admin-tab">
+        <div class="admin-panel">
+          <div class="admin-panel-head">
+            <h3>Withdrawal Requests</h3>
+          </div>
+          <div id="withdrawalsList" class="admin-list">
+            Loading withdrawals...
+          </div>
+        </div>
+      </section>
+
+      <!-- PAYMENTS TAB -->
+      <section id="paymentsTab" class="admin-tab">
+        <div class="admin-panel">
+          <div class="admin-panel-head">
+            <h3>Invoice Payment Reviews</h3>
+          </div>
+          <div id="paymentsList" class="admin-list">
+            Loading payments...
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

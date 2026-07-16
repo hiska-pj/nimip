@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=720" />
+  <title>Invoice Payment</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="invoice-page">
+  <a href="index.html" class="invoice-back-float">← Back</a>
+
+  <div class="invoice-shell">
+    <div class="invoice-screen">
+      <!-- LEFT -->
+      <div class="invoice-main-card" id="invoiceCard">
+        <div class="invoice-loading">Loading invoice...</div>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="invoice-side-card">
+        <div class="side-card-header">
+          <h3>Pay with Nimiq Pay</h3>
+          <p>Pay directly to the merchant wallet. On desktop/localhost the app opens a Nimiq Hub checkout popup and verifies the returned transaction on-chain before marking the invoice paid.</p>
+        </div>
+
+        <div class="qr-box">
+          <img id="qrImage" alt="Payment QR" />
+        </div>
+
+        <div class="pay-meta-card">
+          <label class="mini-label">Receiver address</label>
+          <div class="copy-row">
+            <input id="receiverAddressInput" readonly />
+            <button id="copyAddressBtn" class="small-dark-btn">Copy</button>
+          </div>
+
+          <div class="invoice-pay-stack">
+            <button id="payNowBtn" class="invoice-pay-btn">Open in Nimiq Pay</button>
+          </div>
+
+          <div class="wallet-note">
+            Tap <b>Open in Nimiq Pay</b> to launch the payment flow. The invoice is only marked paid after the transaction hash is returned and verified against the Nimiq RPC.
+          </div>
+
+          <div class="payment-progress-card" id="paymentProgressCard" hidden>
+            <div class="payment-progress-spinner"></div>
+            <div>
+              <strong>Waiting for wallet confirmation…</strong>
+              <p>Once you return from Nimiq Pay, the invoice will mark itself as paid automatically.</p>
+            </div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+  <script src="https://unpkg.com/@nimiq/hub-api/dist/standalone/HubApi.standalone.umd.js"></script>
+  <script src="invoice.js"></script>
+</body>
+</html>

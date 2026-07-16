@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=720" />
+  <title>Nimiq Invoice Pay</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0a0f1a;--bg2:#0f1728;--card:#111b2f;--card2:#0d1526;--line:#21314f;--text:#f8fbff;--muted:#97a6c3;--brand:#3b82f6;--brand2:#2563eb;--shadow:0 24px 80px rgba(0,0,0,.35)}
+    *{box-sizing:border-box} html,body{margin:0} body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(circle at top, rgba(59,130,246,.18), transparent 0, transparent 35%),linear-gradient(180deg,var(--bg) 0%,#0b1220 100%);color:var(--text)}
+    a{text-decoration:none;color:inherit} button,input,select,textarea{font:inherit}
+    .shell{max-width:1180px;margin:0 auto;padding:24px 24px 40px}
+    .nav{display:flex;justify-content:space-between;align-items:center;padding:8px 0 28px;gap:16px}
+    .brand{display:flex;align-items:center;gap:14px}.brand img{width:34px;height:34px}.brand-title{font-weight:700;font-size:18px}.brand-sub{font-size:13px;color:var(--muted);margin-top:3px}
+    .auth-header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--text);font-weight:600}.btn.primary{background:linear-gradient(135deg,var(--brand),#4f8cff);border:none;box-shadow:0 12px 32px rgba(37,99,235,.35)}
+    .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;margin-bottom:28px}.hero-copy{padding:24px 0}.eyebrow{display:inline-flex;padding:8px 12px;border-radius:999px;background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.28);color:#b9d4ff;font-size:12px;font-weight:700;letter-spacing:.02em}
+    h1{font-size:56px;line-height:1.02;letter-spacing:-.04em;margin:18px 0 14px;max-width:700px}.lede{font-size:18px;line-height:1.7;color:var(--muted);max-width:620px;margin:0}.micro{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.micro span{padding:10px 12px;border-radius:999px;background:rgba(255,255,255,.03);border:1px solid var(--line);font-size:13px;color:#d8e3f7}
+    .hero-panel,.form-card,.preview-card{background:linear-gradient(180deg,var(--card) 0%, var(--card2) 100%);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)}
+    .hero-panel{padding:28px}.hero-panel h3{margin:0 0 10px;font-size:24px}.hero-panel p{margin:0;color:var(--muted);line-height:1.7}.hero-list{display:grid;gap:12px;margin-top:20px}.hero-item{padding:16px;border-radius:16px;border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.03)}.hero-item strong{display:block;margin-bottom:6px}
+    .workspace{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
+    .form-card{padding:28px}.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:24px}.card-head h2{margin:6px 0 8px;font-size:32px;letter-spacing:-.03em}.card-head p{margin:0;color:var(--muted);line-height:1.65;max-width:560px}.ghost{padding:10px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:12px;color:#d8e3f7;font-weight:600}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:flex;flex-direction:column;gap:8px}.field.full{grid-column:1/-1}.field label{font-size:14px;color:#dce6f8;font-weight:600}.field input,.field select,.field textarea{width:100%;background:#0c1424;border:1px solid #24344f;border-radius:16px;padding:15px 16px;color:var(--text);outline:none}.field textarea{min-height:108px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:#4d8fff;box-shadow:0 0 0 4px rgba(59,130,246,.16)}
+    .amount-box{display:flex;align-items:center;gap:10px;background:#0c1424;border:1px solid #24344f;border-radius:16px;padding:0 16px}.amount-box span{font-weight:700;color:#dce6f8}.amount-box input{border:none;background:transparent;padding:15px 0;box-shadow:none}
+    .helper{font-size:13px;color:var(--muted);line-height:1.55}.cta{margin-top:8px;padding:18px;border-radius:18px;background:rgba(255,255,255,.03);border:1px solid var(--line)}.cta strong{display:block;font-size:17px}.cta p{margin:8px 0 14px;color:var(--muted);line-height:1.6}
+    .primary{display:inline-flex;align-items:center;justify-content:center;padding:14px 20px;border:none;border-radius:14px;background:linear-gradient(135deg,var(--brand),#4f8cff);color:#fff;font-weight:700;cursor:pointer;box-shadow:0 12px 32px rgba(37,99,235,.35)} .primary:disabled{opacity:.7}
+    #createInvoiceStatus{margin-top:10px;font-size:14px;color:var(--muted)}
+    .preview-card{padding:22px;position:sticky;top:18px}.preview-card h3{margin:0 0 16px;font-size:20px}.invoice-preview{border-radius:20px;padding:20px;background:linear-gradient(180deg,#12203a 0%,#0f1728 100%);border:1px solid rgba(255,255,255,.06)}
+    .checkout-merchant{display:flex;align-items:center;gap:14px;margin-bottom:18px}.avatar{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#60a5fa,#2563eb);display:grid;place-items:center;font-weight:800}.brand-subtle{font-size:13px;color:var(--muted)}
+    .amount-pill{display:flex;justify-content:space-between;align-items:flex-end;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:18px;padding:18px;margin:16px 0}.amount-pill b{font-size:38px;letter-spacing:-.04em}.amount-pill span{font-weight:700;color:#dce6f8}
+    .row{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid rgba(255,255,255,.06)} .row:first-of-type{border-top:none} .row span{color:var(--muted)} .row strong{text-align:right;max-width:60%}
+    .preview-note{margin-top:14px;padding:14px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);font-size:14px;color:var(--muted);line-height:1.6}
+    @media (max-width:1080px){.workspace{grid-template-columns:1fr}.preview-card{position:static}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="nav">
+      <a class="brand" href="/"><div class="brand-title"><img src="assets/logo.svg" alt="Nimiq Invoice Pay" style="height:40px;width:40px;vertical-align:middle;margin-right:10px;border-radius:10px" />Nimiq Invoice Pay</div></a>
+      <div id="authHeader" class="auth-header"></div>
+    </header>
+
+    <section class="workspace">
+      <section class="form-card">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow">New invoice</span>
+            <h2>Compose an invoice</h2>
+            <p>Fill in the payment details below and we’ll generate a hosted checkout page with QR code and payment status.</p>
+          </div>
+          <span class="ghost">Live preview</span>
+        </div>
+
+        <form class="form-grid" onsubmit="return false;">
+          <div class="field"><label for="name">Business name</label><input id="name" placeholder="Studio North" /></div>
+          <div class="field"><label for="clientName">Client name</label><input id="clientName" placeholder="Acme Labs" /></div>
+          <div class="field"><label for="amount">Amount</label><div class="amount-box"><span id="currencyPrefix">NIM</span><input id="amount" type="number" min="0" step="0.01" placeholder="320" /></div></div>
+          <div class="field"><label for="currency">Currency</label><select id="currency"><option value="NIM">NIM</option><option value="USDT">USDT</option></select></div>
+          <div class="field"><label for="description">Description</label><textarea id="description" placeholder="Brand identity retainer"></textarea></div>
+          <div class="field"><label for="dueDate">Due date</label><input id="dueDate" type="date" /></div>
+          <div class="field full"><label for="walletAddress">Payout wallet address</label><input id="walletAddress" placeholder="NQ27 9CG2 XP33 N5NH 29EP 2YUS LMKV 3EM0 R4DJ" /><div class="helper">Payments from this invoice are sent directly to this wallet.</div></div>
+          <div class="field full cta"><strong>Create a hosted checkout page</strong><p>Connect your wallet to create invoices. After creation, you’ll get a shareable invoice link and a record in your dashboard.</p><div><button id="createBtn" class="primary">Create invoice</button></div><div id="createInvoiceStatus"></div></div>
+        </form>
+      </section>
+
+      <aside class="preview-card">
+        <h3>Invoice preview</h3>
+        <div class="invoice-preview">
+          <div class="checkout-merchant"><div class="avatar" id="previewAvatar">S</div><div><strong id="previewMerchant">Studio North</strong><div class="brand-subtle" id="previewDescription">Brand identity retainer</div></div></div>
+          <div class="amount-pill"><b id="previewAmount">320</b><span id="previewCurrency">NIM</span></div>
+          <div class="row"><span>Client</span><strong id="previewClient">Acme Labs</strong></div>
+          <div class="row"><span>Due</span><strong id="previewDue">On receipt</strong></div>
+          <div class="row"><span>Payout wallet</span><strong id="previewWallet">Add payout wallet</strong></div>
+        </div>
+        <div class="preview-note">When you create the invoice, we’ll generate a hosted payment page your client can open to pay with Nimiq.</div>
+      </aside>
+    </section>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@nimiq/hub-api@v1.10.0/dist/standalone/HubApi.standalone.umd.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
