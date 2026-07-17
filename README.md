@@ -31,7 +31,7 @@ Sign in with your Nimiq wallet, create an invoice in 30 seconds, share a hosted 
 ### Setup
 
 ```bash
-git clone https://github.com/zhahahaahaa-netizen/nimip.git
+git clone https://github.com/hiska-pj/nimip.git
 cd nimip
 npm install
 ```
