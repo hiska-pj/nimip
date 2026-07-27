@@ -2,58 +2,69 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=720" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Invoice Payment</title>
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="invoice-page">
-  <a href="index.html" class="invoice-back-float">← Back</a>
+  <nav class="invoice-nav animate-fade-in">
+    <a class="brand" href="/">
+      <div class="brand-logo"><img src="assets/logo.svg" alt="Nimiq" /></div>
+      <div class="brand-text"><span>Nimiq Invoice Pay</span></div>
+    </a>
+    <a class="btn btn-ghost" href="/">Home</a>
+  </nav>
 
-  <div class="invoice-shell">
-    <div class="invoice-screen">
-      <!-- LEFT -->
-      <div class="invoice-main-card" id="invoiceCard">
-        <div class="invoice-loading">Loading invoice...</div>
+  <div class="invoice-layout">
+    <div class="invoice-detail-card animate-fade-up" id="invoiceCard">
+      <div class="invoice-loading">
+        <div class="spinner" style="margin:0 auto 16px"></div>
+        Loading invoice...
+      </div>
+    </div>
+
+    <div class="invoice-pay-card animate-fade-up delay-1">
+      <div class="pay-card-header">
+        <h3>Pay with Nimiq</h3>
+        <p>Scan the QR code or click the button below to pay directly to the merchant wallet.</p>
       </div>
 
-      <!-- RIGHT -->
-      <div class="invoice-side-card">
-        <div class="side-card-header">
-          <h3>Pay with Nimiq Pay</h3>
-          <p>Pay directly to the merchant wallet. On desktop/localhost the app opens a Nimiq Hub checkout popup and verifies the returned transaction on-chain before marking the invoice paid.</p>
+      <div class="qr-container">
+        <img id="qrImage" alt="Payment QR" />
+      </div>
+
+      <div class="pay-address-box">
+        <div class="pay-address-label">Receiver Address</div>
+        <div class="pay-address-row">
+          <input id="receiverAddressInput" readonly />
+          <button id="copyAddressBtn" class="btn btn-ghost btn-sm">Copy</button>
         </div>
+      </div>
 
-        <div class="qr-box">
-          <img id="qrImage" alt="Payment QR" />
+      <button id="payNowBtn" class="pay-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg>
+        Pay Now
+      </button>
+
+      <div class="pay-progress" id="paymentProgressCard" style="display:none">
+        <div class="spinner" style="flex-shrink:0"></div>
+        <div class="pay-progress-text">
+          <strong id="progressTitle">Processing...</strong>
+          <p id="progressBody">Please wait.</p>
         </div>
+      </div>
 
-        <div class="pay-meta-card">
-          <label class="mini-label">Receiver address</label>
-          <div class="copy-row">
-            <input id="receiverAddressInput" readonly />
-            <button id="copyAddressBtn" class="small-dark-btn">Copy</button>
-          </div>
-
-          <div class="invoice-pay-stack">
-            <button id="payNowBtn" class="invoice-pay-btn">Open in Nimiq Pay</button>
-          </div>
-
-          <div class="wallet-note">
-            Tap <b>Open in Nimiq Pay</b> to launch the payment flow. The invoice is only marked paid after the transaction hash is returned and verified against the Nimiq RPC.
-          </div>
-
-          <div class="payment-progress-card" id="paymentProgressCard" hidden>
-            <div class="payment-progress-spinner"></div>
-            <div>
-              <strong>Waiting for wallet confirmation…</strong>
-              <p>Once you return from Nimiq Pay, the invoice will mark itself as paid automatically.</p>
-            </div>
-          </div>
-        </div>
-      </div></div>
+      <div class="pay-note">
+        Payments are verified on-chain. The invoice status updates automatically after transaction confirmation.
+      </div>
     </div>
   </div>
+
+  <div class="toast-container" id="toastContainer"></div>
 
   <script src="config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>

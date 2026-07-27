@@ -1,1 +1,84 @@
-<!doctype html><html><head><meta http-equiv="refresh" content="0; url=/" /></head><body></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — Nimiq Invoice Pay</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="login-page">
+    <div class="login-showcase">
+      <div class="hero-badge animate-fade-up">Nimiq Invoice Pay</div>
+      <h1 class="animate-fade-up delay-1">Get paid in <span>Nimiq.</span><br>No middlemen.</h1>
+      <p class="animate-fade-up delay-2">Create professional invoices and receive cryptocurrency payments directly to your wallet. Instant settlement, zero platform fees.</p>
+      <div class="login-features animate-fade-up delay-3">
+        <div class="login-feature">
+          <div class="login-feature-icon">&#9889;</div>
+          <div>
+            <strong>Instant settlement</strong>
+            <span>Payments arrive in seconds, not days.</span>
+          </div>
+        </div>
+        <div class="login-feature">
+          <div class="login-feature-icon">&#128274;</div>
+          <div>
+            <strong>Non-custodial</strong>
+            <span>Funds go straight to your wallet. We never hold them.</span>
+          </div>
+        </div>
+        <div class="login-feature">
+          <div class="login-feature-icon">&#128176;</div>
+          <div>
+            <strong>Zero fees</strong>
+            <span>No platform commissions. You keep 100%.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="login-form-side">
+      <div class="login-card animate-fade-up">
+        <div class="brand" style="justify-content:center;margin-bottom:36px">
+          <div class="brand-logo"><img src="assets/logo.svg" alt="Nimiq" /></div>
+          <div class="brand-text"><span>Nimiq Invoice Pay</span></div>
+        </div>
+        <h2>Welcome back</h2>
+        <p class="subtitle">Connect your Nimiq wallet to sign in</p>
+
+        <button class="wallet-connect-btn" id="walletLoginBtn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg>
+          Connect Nimiq Wallet
+        </button>
+
+        <div class="wallet-status" id="walletLoginStatus"></div>
+
+        <div class="login-steps">
+          <div class="login-step">
+            <div class="login-step-num">1</div>
+            <p>Click the button above to open Nimiq Hub</p>
+          </div>
+          <div class="login-step">
+            <div class="login-step-num">2</div>
+            <p>Sign the message to verify your wallet ownership</p>
+          </div>
+          <div class="login-step">
+            <div class="login-step-num">3</div>
+            <p>You're in — start creating invoices immediately</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@nimiq/hub-api@v1.10.0/dist/standalone/HubApi.standalone.umd.js"></script>
+  <script src="config.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>

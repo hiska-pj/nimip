@@ -1,1 +1,53 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=720" /><title>My Invoices</title><link rel="icon" type="image/svg+xml" href="assets/logo.svg" /><link rel="stylesheet" href="styles.css" /></head><body class="app-bg"><div class="dashboard-shell"><header class="dashboard-top"><div><div class="dashboard-kicker">Dashboard</div><h1>My Invoices</h1></div><div class="dashboard-actions"><a class="outline-mini-btn" href="index.html">Create Invoice</a></div></header><section class="stats-summary" id="statsSummary"></section><section class="dashboard-grid"><div class="dashboard-card dashboard-card-wide"><div class="card-head"><div><div class="mini-label">Invoices</div><h2>Your created invoices</h2></div></div><div id="invoiceList" class="invoice-list"></div></div></section><button class="floating-logout" onclick="logout()">Logout</button></div><script src="config.js"></script><script src="myinvoice.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Nimiq Invoice Pay</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="dashboard">
+    <header class="nav animate-fade-in">
+      <a class="brand" href="/">
+        <div class="brand-logo"><img src="assets/logo.svg" alt="Nimiq" /></div>
+        <div class="brand-text"><span>Nimiq Invoice Pay</span></div>
+      </a>
+      <div class="nav-actions" id="navActions"></div>
+    </header>
+
+    <div class="dash-header animate-fade-up">
+      <div>
+        <h1>My Invoices</h1>
+        <p>Manage and track all your invoices in one place.</p>
+      </div>
+      <div class="dash-actions">
+        <a class="btn btn-accent" href="/">+ New Invoice</a>
+      </div>
+    </div>
+
+    <section class="stats-grid animate-fade-up delay-1" id="statsSummary"></section>
+
+    <div class="invoice-list-card animate-fade-up delay-2">
+      <div class="invoice-list-header">
+        <h2>All Invoices</h2>
+      </div>
+      <div class="invoice-list" id="invoiceList">
+        <div class="empty-state">
+          <div class="spinner"></div>
+          <p>Loading invoices...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="config.js"></script>
+  <script src="myinvoice.js"></script>
+</body>
+</html>

@@ -22,6 +22,15 @@ app.use(express.json());
 // serve frontend static files
 app.use(express.static(path.join(__dirname, '../frontend')));
 
+// clean URLs (no .html)
+const fs = require("fs");
+const frontendDir = path.join(__dirname, '../frontend');
+["index", "login", "register", "invoice", "myinvoice", "admin"].forEach(page => {
+  app.get(`/${page}`, (req, res) => {
+    res.sendFile(path.join(frontendDir, `${page}.html`));
+  });
+});
+
 // make socket available in routes
 app.use((req, res, next) => {
   req.io = io;
